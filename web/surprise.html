@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sorpresa ✈️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      text-align: center;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 { color: white; margin-bottom: 20px; }
+
+    .buttons { display: flex; gap: 20px; position: relative; }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    #yesBtn { background: #4CAF50; color: white; }
+    #noBtn { background: #f44336; color: white; }
+
+    .gif-top, .gif-bottom {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .gif-top { top: 60px; }
+    .gif-bottom { bottom: 80px; }
+
+    #introScreen {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      z-index: 20;
+    }
+
+    .explode {
+      animation: boom 0.6s ease-in-out forwards;
+    }
+
+    @keyframes boom {
+      0%   { transform: scale(1); filter: brightness(1); }
+      30%  { transform: scale(1.2) rotate(2deg); filter: brightness(3); }
+      60%  { transform: scale(1.5) rotate(-2deg); filter: brightness(5); }
+      100% { transform: scale(2); opacity: 0; }
+    }
+
+    #questionScreen { display: none; }
+
+    #ticketScreen {
+      display: none;
+      background: #0d1b2a;
+      color: white;
+      overflow: hidden;
+    }
+
+    .ticket {
+      background: linear-gradient(135deg, #ffffff, #f2f2f2);
+      color: #333;
+      border-radius: 20px;
+      padding: 25px;
+      width: 85%;
+      max-width: 340px;
+      margin-top: 60px;
+      text-align: left;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      animation: pop 0.6s ease;
+    }
+
+    .ticket h2 { text-align: center; margin-bottom: 15px; }
+    .ticket p { margin: 6px 0; }
+
+    .acceptBtn {
+      margin-top: 15px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      font-size: 18px;
+      border-radius: 12px;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .plane {
+      position: absolute;
+      font-size: 36px;
+      animation: fly 7s linear infinite;
+    }
+
+    @keyframes fly {
+      from { transform: translate(-120px, 110vh); opacity: 0; }
+      to { transform: translate(110vw, -120px); opacity: 1; }
+    }
+
+    #credits, #endScreen {
+      display: none;
+      text-align: center;
+      color: white;
+      animation: pop 0.6s ease;
+    }
+
+    #endScreen h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INTRO -->
+  <div class="screen" id="introScreen">
+    <h1>¿Estás preparada? 😏💥</h1>
+    <img src="https://i.pinimg.com/originals/87/13/b7/8713b75faba21808d450bea7d33d0172.gif" width="200">
+  </div>
+
+  <!-- GIFs -->
+  <img class="gif-top" src="https://i.pinimg.com/originals/46/e0/d3/46e0d30fac128ff546efb24177b7cf96.gif">
+  <img class="gif-bottom" src="https://i.pinimg.com/originals/1d/9b/6a/1d9b6aed5dde40b4d58006e44ed6d264.gif">
+
+  <!-- PREGUNTA -->
+  <div class="screen" id="questionScreen">
+    <h1>¿Quieres que te regale algo por tus 6935 días de vida? 💩</h1>
+    <div class="buttons">
+      <button id="yesBtn">Sí 😊</button>
+      <button id="noBtn">No 😢</button>
+    </div>
+  </div>
+
+  <!-- BILLETE -->
+  <div class="screen" id="ticketScreen">
+    <div class="ticket">
+      <h2>🎫 Billete de avión</h2>
+      <p><strong>Destino:</strong> Donde tú quieras ❤</p>
+      <p><strong>Pasajeros:</strong> Elenaca y Martinaco</p>
+      <p><strong>Fecha:</strong> Cuando acabe mi condena.</p>
+      <p>Prepárate nena</p>
+      <button class="acceptBtn" id="acceptBtn">ACEPTO 🤠</button>
+    </div>
+
+    <div id="credits">
+      <h2>🎬 Créditos mal hechos</h2>
+      <p>Director: Martín con sueño 😴</p>
+      <p>Programador: Martín copiando y pegando 😂</p>
+      <p>Diseño: Martín improvisando 🎨</p>
+      <p>Protagonistas: Tú ❤️ y Yo 😎</p>
+      <p>Gracias por decir que sí 💙✈️</p>
+    </div>
+  </div>
+
+  <!-- FIN -->
+  <div class="screen" id="endScreen">
+    <h1> FIN </h1>
+    <img src="https://media.tenor.com/Ctc-9va1Sz8AAAAM/clapping-serious.gif" width="250">
+  </div>
+
+  <script>
+    const intro = document.getElementById("introScreen");
+    const question = document.getElementById("questionScreen");
+    const ticket = document.getElementById("ticketScreen");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const acceptBtn = document.getElementById("acceptBtn");
+    const credits = document.getElementById("credits");
+    const endScreen = document.getElementById("endScreen");
+
+    // Intro → explosión → pregunta
+    setTimeout(() => {
+      intro.classList.add("explode");
+      setTimeout(() => {
+        intro.style.display = "none";
+        question.style.display = "flex";
+      }, 600);
+    }, 4000);
+
+    // 🎯 El botón SÍ se mueve al hacer click
+    yesBtn.addEventListener("click", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 100 - 50;
+      yesBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Botón NO hace que el botón SÍ crezca
+    noBtn.addEventListener("click", () => {
+      yesBtn.style.transform = "scale(1.5)";
+      question.style.display = "none";
+      ticket.style.display = "flex";
+      startPlanes();
+    });
+
+    // Al pulsar ACEPTO → FIN + gif
+    acceptBtn.addEventListener("click", () => {
+      document.querySelector(".ticket").style.display = "none";
+      credits.style.display = "none";
+      endScreen.style.display = "flex";
+    });
+
+    function startPlanes() {
+      setInterval(() => {
+        const plane = document.createElement("div");
+        plane.className = "plane";
+        plane.textContent = "✈️";
+        plane.style.left = "-100px";
+        plane.style.top = Math.random() * window.innerHeight + "px";
+        plane.style.animationDuration = 5 + Math.random() * 4 + "s";
+        document.body.appendChild(plane);
+        setTimeout(() => plane.remove(), 9000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
